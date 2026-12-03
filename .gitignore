@@ -218,3 +218,50 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Confidential survey data
+*.dta
+*.sav
+*.sas7bdat
+*.csv
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# Raw and processed data directories
+data/
+raw_data/
+processed_data/
+datasets/
+intermediate/
+
+# Analytical outputs and model artifacts
+outputs/
+results/
+predictions/
+models/
+artifacts/
+NPS_clean_runs/
+*.joblib
+*.npy
+*.npz
+
+# Archived data files
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Local configuration and credentials
+.env
+.env.*
+secrets/
+credentials/
+
+# Operating system files
+.DS_Store
+Thumbs.db
