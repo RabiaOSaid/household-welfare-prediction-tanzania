@@ -1,71 +1,95 @@
-# Explainable Machine Learning for Continuous Household Welfare Prediction
+# Explainable Machine Learning for Household Welfare Prediction: Evidence from Tanzania’s National Panel Survey
 
-This repository contains the research notebook supporting the study **“Explainable Machine Learning for Continuous Household Welfare Prediction Using the Tanzania National Panel Survey: Toward Trustworthy AI for Official Statistics.”**
+## Overview
 
-The analysis predicts the natural logarithm of real total consumption expenditure per adult equivalent over 28 days using non-consumption household characteristics from Tanzania’s National Panel Survey (NPS) 2020/21, Wave 5.
+This repository contains the analytical code supporting the study **“Explainable Machine Learning for Household Welfare Prediction: Evidence from Tanzania’s National Panel Survey.”**
 
-## Analytical workflow
+The study develops and evaluates explainable machine learning models to predict household economic welfare using non-consumption household characteristics from Tanzania’s National Panel Survey (NPS) 2020/21, Wave 5.
 
-The notebook covers:
+The outcome variable is the natural logarithm of real total consumption expenditure per adult equivalent per 28 days.
 
-- validation of the constructed household-level analytical dataset;
-- redundancy screening and target-leakage auditing;
-- training and comparison of Dummy, Linear, Ridge, Random Forest, and XGBoost regressors;
-- five-fold cross-validation and held-out evaluation using RMSE, MAE, and R²;
-- global and local SHAP explanations;
-- sensitivity analysis excluding welfare-proximal predictors;
-- subgroup error diagnostics; and
-- survey-weighted performance evaluation.
+## Analytical Workflow
 
-## Repository files
+The analytical workflow includes:
 
-- `Manuscript_Aligned_Household_Welfare_Analysis.ipynb` — manuscript-aligned analytical workflow.
-- `requirements.txt` — Python dependencies required to run the notebook.
-- `.gitignore` — prevents raw survey data and generated household-level files from being committed.
+- Data preparation and household-level feature engineering.
+- Predictor screening and target-leakage auditing.
+- Machine learning model development and hyperparameter optimisation.
+- Five-fold cross-validation and held-out model evaluation.
+- Global and local SHAP explanations.
+- Predictor sensitivity analysis.
+- Population subgroup performance and prediction error analysis.
+- Survey-weighted model evaluation.
 
-## Data access
+## Repository Structure
 
-Raw NPS microdata and the derived household-level analytical dataset are not distributed with this repository. Users must obtain authorised access to the Tanzania NPS 2020/21 Wave 5 files and comply with the applicable data-use conditions. The notebook expects an authorised `analysis_data.pkl` file in its working directory.
+- `NPS_Household_Welfare_Prediction.ipynb` — analytical notebook supporting the manuscript.
+- `requirements.txt` — required Python dependencies.
+- `README.md` — research overview and reproducibility instructions.
+- `.gitignore` — excludes raw data and generated household-level files.
+- `LICENSE` — software licensing information.
 
-Do **not** upload raw `.dta` files, intermediate `.pkl` files, or household-level derived datasets to a public GitHub repository.
+## Study Configuration
 
-## Reproduction
+| Parameter | Description |
+|---|---:|
+| Data source | Tanzania NPS 2020/21, Wave 5 |
+| Total households | 4,709 |
+| Initial candidate predictors | 123 |
+| Core predictors | 109 |
+| Restricted sensitivity predictors | 102 |
+| Extended sensitivity predictors | 110 |
+| Training households | 3,767 |
+| Testing households | 942 |
+| Training and testing split | 80:20 |
+| Cross-validation | Five-fold |
+| Random seed | 42 |
+
+## Data Availability
+
+The authors do not have permission to share the data used in this study. Therefore, raw survey microdata and derived household-level datasets are not included in this repository.
+
+Researchers interested in reproducing the analysis should obtain authorised access to Tanzania’s National Panel Survey (NPS) 2020/21, Wave 5, through the relevant data provider and comply with the applicable data-use conditions.
+
+## Reproducibility
 
 1. Create and activate a Python 3.12 environment.
-2. Install the required packages:
+
+2. Install the required dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Place the authorised `analysis_data.pkl` file in the notebook working directory.
-4. Open `Manuscript_Aligned_Household_Welfare_Analysis.ipynb`, restart the kernel, and select **Run All**.
+3. Obtain the authorised NPS datasets and configure the data paths specified in the notebook.
 
-The workflow uses a fixed random seed of 42 for train–test splitting, cross-validation, and model development.
+4. Open `NPS_Household_Welfare_Prediction.ipynb` in Jupyter Notebook.
 
-## Main study configuration
-
-| Item | Value |
-|---|---:|
-| Households | 4,709 |
-| Initial candidate predictors | 123 |
-| Core predictors | 109 |
-| Restricted sensitivity predictors | 102 |
-| Training/test split | 80% / 20% |
-| Cross-validation | Five-fold |
+5. Restart the kernel and execute the notebook sequentially.
 
 ## Authors
 
-- Rabia Omar Said — corresponding author
-- Abdi Talib Abdalla
+- Rabia Omar Said (Corresponding Author)
 - Abubakar Diwani Bakari
+- Abdi T. Abdalla
 
-Department of Computer Science and Information Technology, School of Computing, Communication and Media Studies, The State University of Zanzibar, Zanzibar, Tanzania.
+## Institutional Affiliation
+
+Department of Computer Science and Information Technology  
+School of Computing, Communication and Media Studies  
+The State University of Zanzibar (SUZA)  
+P.O. Box 146, Zanzibar, Tanzania
+
+## Correspondence
+
+rabia.said@suza.ac.tz
 
 ## Citation
 
-Citation details will be added after publication.
+Citation details will be provided upon publication of the manuscript.
 
-## Licence and data responsibility
+## Licence and Data Responsibility
+
+The software licence applies only to the analytical code provided in this repository. It does not extend to the original survey data or derived household-level datasets. Users are responsible for complying with the applicable data access, confidentiality, and usage conditions.
 
 The source code may be reused subject to the repository licence. The NPS microdata remain governed by the conditions imposed by their data provider and are not covered by the code licence.
